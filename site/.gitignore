@@ -1,0 +1,10 @@
+# Preview/build artifacts (not part of the site source)
+_shots/
+_shot*.png
+_test.png
+_shot.cjs
+
+# npm artifacts (used only for local preview tooling)
+node_modules/
+package.json
+package-lock.json
