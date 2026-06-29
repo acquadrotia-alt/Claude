@@ -13,11 +13,16 @@
   /* ----------------------------- Smooth scroll -------------------------- */
   let lenis = null;
   if (hasLenis && !reduced) {
-    lenis = new Lenis({ duration: 1.1, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
-    function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
-    requestAnimationFrame(raf);
+    lenis = new Lenis({ duration: 1.05, easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true, wheelMultiplier: 1, touchMultiplier: 1.6 });
     if (hasGSAP && window.ScrollTrigger) {
+      // Single rAF loop driven by GSAP's ticker keeps Lenis and ScrollTrigger
+      // perfectly in sync — avoids the double-rAF jitter/stutter.
       lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((time) => lenis.raf(time * 1000));
+      gsap.ticker.lagSmoothing(0);
+    } else {
+      const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+      requestAnimationFrame(raf);
     }
   }
 
@@ -60,16 +65,17 @@
 
   function gsapReveals() {
     gsap.utils.toArray('[data-reveal]').forEach((el) => {
-      gsap.fromTo(el, { y: 36, autoAlpha: 0, filter: 'blur(7px)' }, {
-        y: 0, autoAlpha: 1, filter: 'blur(0px)', duration: 1, ease: 'power3.out',
-        scrollTrigger: { trigger: el, start: 'top 86%' }
+      gsap.fromTo(el, { y: 30, autoAlpha: 0 }, {
+        y: 0, autoAlpha: 1, duration: .9, ease: 'power3.out',
+        scrollTrigger: { trigger: el, start: 'top 88%' },
+        onComplete: () => { el.style.willChange = 'auto'; }
       });
       el.classList.add('in');
     });
     gsap.utils.toArray('[data-reveal-stagger]').forEach((el) => {
-      gsap.fromTo(el.children, { y: 34, autoAlpha: 0 }, {
-        y: 0, autoAlpha: 1, duration: .9, ease: 'power3.out', stagger: 0.09,
-        scrollTrigger: { trigger: el, start: 'top 85%' }
+      gsap.fromTo(el.children, { y: 26, autoAlpha: 0 }, {
+        y: 0, autoAlpha: 1, duration: .8, ease: 'power3.out', stagger: 0.08,
+        scrollTrigger: { trigger: el, start: 'top 86%' }
       });
     });
     // line reveals
@@ -115,22 +121,19 @@
     document.querySelectorAll('[data-hero-fade]').forEach(e => e.style.opacity = 1);
   }
 
-  /* ----------------------------- Parallax orbs -------------------------- */
+  /* ----------------------------- Ambient motion ------------------------- */
+  /* NB: large blurred orbs are NOT scroll-parallaxed — repainting a 64px-blur
+     element every scroll frame is what caused stutter. They drift gently with
+     a cheap transform tween instead. */
   if (!reduced && hasGSAP && window.ScrollTrigger) {
-    gsap.utils.toArray('.mesh .orb').forEach((orb, i) => {
-      gsap.to(orb, { yPercent: (i % 2 === 0 ? 22 : -18), ease: 'none',
-        scrollTrigger: { trigger: orb.closest('.hero, .phead, section') || orb, start: 'top bottom', end: 'bottom top', scrub: 1 } });
+    gsap.utils.toArray('[data-float]').forEach((el, i) => {
+      const amp = parseFloat(el.dataset.float) || 12;
+      gsap.to(el, { y: amp, duration: 3.4 + (i % 3) * 0.6, ease: 'sine.inOut', repeat: -1, yoyo: true });
     });
-    // floating tags drift
-    gsap.utils.toArray('[data-float]').forEach((el) => {
-      const amp = parseFloat(el.dataset.float) || 14;
-      gsap.to(el, { y: amp, duration: 3 + Math.random() * 2, ease: 'sine.inOut', repeat: -1, yoyo: true });
-    });
-    // generic data-parallax
     gsap.utils.toArray('[data-parallax]').forEach((el) => {
-      const speed = parseFloat(el.dataset.parallax) || 0.15;
+      const speed = parseFloat(el.dataset.parallax) || 0.12;
       gsap.to(el, { yPercent: -speed * 100, ease: 'none',
-        scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: true } });
+        scrollTrigger: { trigger: el, start: 'top bottom', end: 'bottom top', scrub: 0.6 } });
     });
   }
 
@@ -176,8 +179,8 @@
     const dur = 1800; const start = performance.now();
     const ease = (t) => 1 - Math.pow(1 - t, 3);
     function tick(now) {
-      const p = Math.min(1, (now - start) / dur);
-      const v = target * ease(p);
+      const p = Math.min(1, Math.max(0, (now - start) / dur));
+      const v = Math.max(0, target * ease(p)) + 0; // +0 normalises -0
       el.textContent = v.toLocaleString('it-IT', { minimumFractionDigits: dec, maximumFractionDigits: dec });
       if (p < 1) requestAnimationFrame(tick);
       else el.textContent = target.toLocaleString('it-IT', { minimumFractionDigits: dec, maximumFractionDigits: dec });

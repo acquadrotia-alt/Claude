@@ -7,26 +7,26 @@
 
 /* ----------------------------- Tokens ----------------------------------- */
 :root {
-  /* Color */
-  --ink:        #0C0D10;
-  --ink-2:      #15171C;
-  --ink-3:      #1F232B;
-  --ivory:      #F4F1EA;
-  --ivory-2:    #ECE7DC;
-  --ivory-3:    #E2DCCD;
-  --paper:      #FBFAF6;
+  /* Color — Office Solution brand */
+  --ink:        #0B2A33;   /* deep teal near-black */
+  --ink-2:      #103744;   /* dark surface */
+  --ink-3:      #18586b;   /* brand deep teal */
+  --ivory:      #F3F5F6;   /* cool off-white */
+  --ivory-2:    #E8EDEF;
+  --ivory-3:    #DCE5E8;
+  --paper:      #FBFCFD;
   --white:      #FFFFFF;
 
-  --accent:     #C6F24E;   /* lime chartreuse */
-  --accent-2:   #2BE5C9;   /* teal glow */
-  --accent-3:   #7C6BFF;   /* violet glow */
-  --accent-ink: #12150A;   /* text on accent */
+  --accent:     #0097b2;   /* brand bright teal */
+  --accent-2:   #18586b;   /* brand deep teal */
+  --accent-3:   #34B7CE;   /* light cyan glow */
+  --accent-ink: #FFFFFF;   /* text on accent */
 
-  --muted:      #6B6F77;
-  --muted-soft: #9AA0A8;
-  --line:       rgba(12,13,16,.12);
-  --line-soft:  rgba(12,13,16,.07);
-  --line-light: rgba(255,255,255,.12);
+  --muted:      #5C6B70;
+  --muted-soft: #8A9AA0;
+  --line:       rgba(11,42,51,.14);
+  --line-soft:  rgba(11,42,51,.08);
+  --line-light: rgba(255,255,255,.14);
 
   /* Type */
   --font-display: 'Clash Display', 'Satoshi', ui-sans-serif, system-ui, sans-serif;
@@ -107,7 +107,7 @@ ul { list-style: none; }
   border: 1px solid var(--line); background: rgba(255,255,255,.5);
   backdrop-filter: blur(8px);
 }
-.eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(198,242,78,.28); }
+.eyebrow::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px rgba(0,151,178,.22); }
 .eyebrow.on-dark { color: var(--ivory); border-color: var(--line-light); background: rgba(255,255,255,.05); }
 
 /* ----------------------------- Layout ----------------------------------- */
@@ -243,7 +243,7 @@ main { overflow-x: clip; }
 .nav.is-scrolled .nav__inner { box-shadow: var(--shadow-md); background: rgba(251,250,246,.85); }
 .nav.is-hidden .nav__inner { transform: translateY(-140%); }
 .brand { display: flex; align-items: center; gap: .6rem; font-family: var(--font-display); font-weight: 600; font-size: 1.18rem; letter-spacing: -.02em; }
-.brand .logo { width: 30px; height: 30px; }
+.brand .logo { width: auto; height: 30px; }
 .nav__links { display: flex; align-items: center; gap: .35rem; margin-left: auto; }
 .nav__links a {
   font-size: .94rem; font-weight: 500; color: var(--ink);
@@ -287,10 +287,10 @@ body.menu-open .nav__burger { border-color: rgba(255,255,255,.3); }
 .hero { position: relative; padding-top: clamp(7rem, 14vh, 11rem); padding-bottom: var(--section-y); overflow: hidden; }
 .hero.dark { background: var(--ink); }
 .mesh { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-.mesh .orb { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .55; will-change: transform; }
-.orb-1 { width: 46vw; height: 46vw; background: radial-gradient(circle, var(--accent) 0%, transparent 68%); top: -12%; right: -6%; opacity: .35; }
-.orb-2 { width: 40vw; height: 40vw; background: radial-gradient(circle, var(--accent-2) 0%, transparent 66%); bottom: -16%; left: -8%; opacity: .28; }
-.orb-3 { width: 30vw; height: 30vw; background: radial-gradient(circle, var(--accent-3) 0%, transparent 66%); top: 30%; left: 36%; opacity: .22; }
+.mesh .orb { position: absolute; border-radius: 50%; filter: blur(64px); opacity: .55; transform: translateZ(0); }
+.orb-1 { width: 44vw; height: 44vw; background: radial-gradient(circle, var(--accent) 0%, transparent 68%); top: -12%; right: -6%; opacity: .42; }
+.orb-2 { width: 40vw; height: 40vw; background: radial-gradient(circle, var(--accent-2) 0%, transparent 66%); bottom: -16%; left: -8%; opacity: .5; }
+.orb-3 { width: 30vw; height: 30vw; background: radial-gradient(circle, var(--accent-3) 0%, transparent 66%); top: 30%; left: 36%; opacity: .3; }
 
 /* grain overlay */
 .grain { position: fixed; inset: 0; z-index: 4; pointer-events: none; opacity: .035; mix-blend-mode: multiply;
@@ -313,11 +313,11 @@ body.menu-open .nav__burger { border-color: rgba(255,255,255,.3); }
 .dark .stat__lab { color: rgba(244,241,234,.6); }
 
 /* ----------------------------- Reveal animations ------------------------ */
-[data-reveal] { opacity: 0; transform: translateY(34px); filter: blur(6px); }
-[data-reveal].in { opacity: 1; transform: none; filter: blur(0); transition: opacity .9s var(--ease-out), transform .9s var(--ease-out), filter .9s var(--ease-out); }
-[data-reveal-stagger] > * { opacity: 0; transform: translateY(30px); }
-.reveal-line { display: block; overflow: hidden; }
-.reveal-line > span { display: block; transform: translateY(105%); }
+[data-reveal] { opacity: 0; transform: translateY(30px); will-change: transform, opacity; }
+[data-reveal].in { opacity: 1; transform: none; transition: opacity .8s var(--ease-out), transform .8s var(--ease-out); will-change: auto; }
+[data-reveal-stagger] > * { opacity: 0; transform: translateY(26px); }
+.reveal-line { display: block; overflow: hidden; padding-block: 0.14em; margin-block: -0.14em; }
+.reveal-line > span { display: block; transform: translateY(110%); will-change: transform; }
 
 /* ----------------------------- Accordion -------------------------------- */
 .acc { border-top: 1px solid var(--line); }
@@ -358,7 +358,7 @@ body.menu-open .nav__burger { border-color: rgba(255,255,255,.3); }
 /* ----------------------------- Device mockups --------------------------- */
 .device-wrap { position: relative; }
 .float-tag {
-  position: absolute; background: var(--white); border: 1px solid var(--line-soft);
+  position: absolute; background: var(--white); color: var(--ink); border: 1px solid var(--line-soft);
   border-radius: var(--r-pill); padding: .6rem .95rem; box-shadow: var(--shadow-md);
   display: flex; align-items: center; gap: .55rem; font-size: .86rem; font-weight: 600;
   will-change: transform;
@@ -385,8 +385,8 @@ body.menu-open .nav__burger { border-color: rgba(255,255,255,.3); }
 .field textarea { resize: vertical; min-height: 130px; }
 .field input::placeholder, .field textarea::placeholder { color: var(--muted-soft); }
 .field input:focus, .field textarea:focus, .field select:focus {
-  outline: none; border-color: var(--ink);
-  box-shadow: 0 0 0 4px rgba(198,242,78,.35);
+  outline: none; border-color: var(--accent);
+  box-shadow: 0 0 0 4px rgba(0,151,178,.20);
 }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
 .form-note { font-size: .9rem; color: var(--muted); min-height: 1.2em; }

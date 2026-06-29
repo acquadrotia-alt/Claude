@@ -69,20 +69,39 @@
 <!-- TERRITORY -->
 <section class="section dark" style="border-radius:var(--r-xl);margin-inline:clamp(.5rem,2vw,1.5rem)">
   <div class="wrap"><div class="split">
-    <div data-reveal><span class="eyebrow on-dark">Dove operiamo</span><h2 class="h-1" style="margin-top:1.4rem">Oleggio e tutto il territorio novarese.</h2><p class="lead" style="margin-top:1.4rem;max-width:42ch">La nostra sede è in Corso Matteotti 49 a Oleggio, ma raggiungiamo le attività di tutta la provincia. Vicinanza fisica significa interventi più rapidi e un rapporto che dura nel tempo.</p>
+    <div data-reveal><span class="eyebrow on-dark">Dove operiamo</span><h2 class="h-1" style="margin-top:1.4rem">Da Oleggio a tutto<br>il Nord-Ovest.</h2><p class="lead" style="margin-top:1.4rem;max-width:44ch">La nostra sede è in Corso Matteotti 49 a Oleggio, ma seguiamo le attività di un territorio molto più ampio: le province di <strong style="color:var(--ivory)">Novara, Verbano-Cusio-Ossola, Vercelli, Biella e Milano</strong>, con clienti anche in <strong style="color:var(--ivory)">Liguria</strong> e nelle regioni limitrofe.</p>
+      <div class="tag-row" style="margin-top:1.8rem">
+        <span class="tag" style="border-color:var(--line-light);color:var(--ivory)">Novara</span>
+        <span class="tag" style="border-color:var(--line-light);color:var(--ivory)">Verbania (VCO)</span>
+        <span class="tag" style="border-color:var(--line-light);color:var(--ivory)">Vercelli</span>
+        <span class="tag" style="border-color:var(--line-light);color:var(--ivory)">Biella</span>
+        <span class="tag" style="border-color:var(--line-light);color:var(--ivory)">Milano</span>
+        <span class="tag" style="border-color:var(--line-light);color:var(--ivory)">Liguria &amp; limitrofe</span>
+      </div>
       <a class="btn btn--accent" href="contatti.html" style="margin-top:2rem" data-magnetic="0.2">Vieni a trovarci<span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </div>
     <div data-reveal style="display:flex;justify-content:center">
-      <div class="bezel" data-parallax="0.06" style="width:min(420px,100%)"><div class="bezel-core" style="background:#15171C;padding:0">
-        <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Mappa stilizzata del territorio">
-          <rect width="400" height="300" fill="#15171C"/>
-          <g stroke="#2A2F37" stroke-width="1"><path d="M0 70h400M0 140h400M0 210h400M80 0v300M180 0v300M280 0v300"/></g>
-          <path d="M40 250 C120 200 140 120 220 90 S340 60 380 40" stroke="#2BE5C9" stroke-width="2.5" fill="none" stroke-dasharray="3 6" opacity=".6"/>
-          <circle cx="220" cy="150" r="40" fill="#C6F24E" opacity=".12"/>
-          <circle cx="220" cy="150" r="9" fill="#C6F24E"/>
-          <circle cx="220" cy="150" r="4" fill="#12150A"/>
-          <g fill="#6B6F77"><circle cx="110" cy="90" r="4"/><circle cx="310" cy="110" r="4"/><circle cx="150" cy="220" r="4"/><circle cx="300" cy="220" r="4"/><circle cx="90" cy="180" r="4"/></g>
-          <rect x="186" y="178" width="68" height="22" rx="11" fill="#0C0D10"/><text x="220" y="193" fill="#F4F1EA" font-family="sans-serif" font-size="11" text-anchor="middle">Oleggio</text>
+      <div class="bezel" data-parallax="0.05" style="width:min(440px,100%)"><div class="bezel-core" style="background:#103744;padding:0">
+        <svg viewBox="0 0 420 320" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Aree servite: Novara, VCO, Vercelli, Biella, Milano, Liguria">
+          <rect width="420" height="320" fill="#103744"/>
+          <g stroke="#1c5063" stroke-width="1"><path d="M0 64h420M0 128h420M0 192h420M0 256h420M70 0v320M140 0v320M210 0v320M280 0v320M350 0v320"/></g>
+          <!-- coverage halo -->
+          <ellipse cx="200" cy="165" rx="150" ry="120" fill="#0097B2" opacity=".10"/>
+          <!-- connecting routes -->
+          <path d="M200 165 L120 90 M200 165 L300 95 M200 165 L110 230 M200 165 L300 245 M200 165 L335 175" stroke="#34B7CE" stroke-width="1.5" opacity=".45" stroke-dasharray="3 5"/>
+          <!-- city markers -->
+          <g font-family="sans-serif" font-size="11" fill="#DDE9EC">
+            <g><circle cx="120" cy="90" r="5" fill="#34B7CE"/><text x="112" y="80" text-anchor="end">VCO</text></g>
+            <g><circle cx="110" cy="230" r="5" fill="#34B7CE"/><text x="102" y="234" text-anchor="end">Vercelli</text></g>
+            <g><circle cx="98" cy="160" r="5" fill="#34B7CE"/><text x="90" y="150" text-anchor="end">Biella</text></g>
+            <g><circle cx="300" cy="95" r="5" fill="#34B7CE"/><text x="310" y="86">Milano</text></g>
+            <g><circle cx="300" cy="245" r="5" fill="#34B7CE"/><text x="310" y="249">Liguria</text></g>
+          </g>
+          <!-- HQ: Oleggio / Novara -->
+          <circle cx="200" cy="165" r="34" fill="#0097B2" opacity=".18"/>
+          <circle cx="200" cy="165" r="10" fill="#0097B2"/>
+          <circle cx="200" cy="165" r="4" fill="#FFFFFF"/>
+          <rect x="158" y="186" width="84" height="22" rx="11" fill="#0a2730"/><text x="200" y="201" fill="#F3F5F6" font-family="sans-serif" font-size="11" text-anchor="middle">Oleggio · Novara</text>
         </svg>
       </div></div>
     </div>
